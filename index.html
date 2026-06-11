@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula A</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Formula A</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="timer">Focus Timer</button>
+        <button class="tab-btn" data-tab="ascii">ASCII Art</button>
+        <button class="tab-btn" data-tab="wordle">Wordle</button>
+      </nav>
+    </header>
+
+    <!-- FOCUS TIMER -->
+    <section id="tab-timer" class="tab active">
+      <div class="timer-container">
+        <div class="mode-btns">
+          <button class="mode-btn active" data-minutes="25">Pomodoro</button>
+          <button class="mode-btn" data-minutes="5">Short Break</button>
+          <button class="mode-btn" data-minutes="15">Long Break</button>
+        </div>
+        <div class="clock-ring">
+          <svg viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="88"/>
+            <circle class="ring-progress" id="ring" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="clock-display" id="clock-display">25:00</div>
+        </div>
+        <div class="timer-controls">
+          <button id="start-btn">Start</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+        <div class="session-info">
+          <span>Sessions completed: <strong id="session-count">0</strong></span>
+        </div>
+        <div class="session-dots" id="session-dots"></div>
+      </div>
+    </section>
+
+    <!-- ASCII ART -->
+    <section id="tab-ascii" class="tab">
+      <div class="ascii-container">
+        <div class="ascii-controls">
+          <input type="text" id="ascii-input" placeholder="Type something..." maxlength="12" />
+          <div class="style-btns">
+            <button class="style-btn active" data-style="block">Block</button>
+            <button class="style-btn" data-style="shadow">Shadow</button>
+            <button class="style-btn" data-style="thin">Thin</button>
+          </div>
+          <div class="color-btns">
+            <button class="color-btn active" data-color="green" style="background:#00ff88"></button>
+            <button class="color-btn" data-color="cyan" style="background:#00cfff"></button>
+            <button class="color-btn" data-color="pink" style="background:#ff6eb4"></button>
+            <button class="color-btn" data-color="orange" style="background:#ff9f43"></button>
+          </div>
+        </div>
+        <pre id="ascii-output" class="ascii-output color-green"></pre>
+        <button id="copy-ascii">Copy</button>
+      </div>
+    </section>
+
+    <!-- WORDLE -->
+    <section id="tab-wordle" class="tab">
+      <div class="wordle-container">
+        <div class="wordle-stats">
+          <span>Streak: <strong id="streak">0</strong></span>
+          <span>Wins: <strong id="wins">0</strong></span>
+        </div>
+        <div id="wordle-board" class="wordle-board"></div>
+        <div id="wordle-message" class="wordle-message"></div>
+        <div id="wordle-keyboard" class="wordle-keyboard"></div>
+        <button id="new-game-btn" class="new-game-btn" style="display:none">New Game</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
